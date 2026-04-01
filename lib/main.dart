@@ -17,15 +17,22 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.redAccent),
       ),
 
-      home:  MyHomePage(),
+      home: const MyHomePage(),
     );
   }
 }
 
-class MyHomePage extends StatelessWidget {
-  var emailtext =TextEditingController();
-  var passText = TextEditingController();
-  // const MyHomePage({super.key});
+// ✅ Changed to StatefulWidget
+class MyHomePage extends StatefulWidget {
+  const MyHomePage({super.key});
+
+  @override
+  State<MyHomePage> createState() => _MyHomePageState();
+}
+
+class _MyHomePageState extends State<MyHomePage> {
+
+  DateTime time = DateTime.now(); // ✅ moved outside build
 
   @override
   Widget build(BuildContext context) {
@@ -33,58 +40,24 @@ class MyHomePage extends StatelessWidget {
       appBar: AppBar(title: const Text("Home")),
 
       body: Center(
-        child: Container(
+        child: SizedBox(
           width: 300,
+          height: 300,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              TextField(
-                obscureText: true,
-                obscuringCharacter: '*',
-                controller: passText,
-                decoration: InputDecoration(
-                  hintText: 'Enter password here ',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(11),
-                    borderSide: BorderSide(color: Colors.grey),
-                  ),
-                ),
+              Text(
+                'Current Time: $time',
+                style: const TextStyle(fontSize: 32),
               ),
-              Container(
-                height: 20,
+              ElevatedButton(
+                onPressed: () {
+                  setState(() {
+                    time = DateTime.now(); // ✅ update works now
+                  });
+                },
+                child: const Text('Current Time'),
               ),
-              TextField(
-                controller: emailtext,
-                decoration:
-
-                InputDecoration(
-                    hintText:'Enter email here ',
-                  focusedBorder:  OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(11),
-                    borderSide: BorderSide(color: Colors.red),
-                  ),
-                  enabledBorder:  OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(11),
-                    borderSide: BorderSide(color: Colors.blue),
-                  ),
-                  // suffixText: "Username Exits",
-                  suffixIcon: IconButton(
-                    icon: Icon(Icons.remove_red_eye,color:Colors.orange),
-                    onPressed: (){
-
-
-                    },
-                  ),
-                  prefixIcon: Icon(Icons.email,color:Colors.orange)
-                    
-                ),
-              ),
-              ElevatedButton(onPressed: (){
-String uEmail =emailtext.text.toString();
-String uPass = passText.text;
-print("Email: $uEmail, Pass:$uPass");
-              }, child: Text("login"))
-
             ],
           ),
         ),
